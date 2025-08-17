@@ -1,0 +1,25 @@
+/*----AJUSTES GENERALES----*/
+
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    font-family: "cyber-font";
+    --bg-color:#1d102a;
+    --main-color-1:#ff1b85;
+    --main-color-2:#fefdfe;
+    --main-color-3:#000;
+}
+
+
+/*----FUENTES----*/
+
+@font-face {
+    font-family: "cyber-font"; /* nombre que tú le das */
+    src: url("fonts/WarriotTech-rvdRp.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
