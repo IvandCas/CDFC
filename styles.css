@@ -1,5 +1,7 @@
 /*----AJUSTES GENERALES----*/
 
+html { font-size: 30px; }
+
 *{
     box-sizing: border-box;
 }
@@ -12,7 +14,8 @@ body{
     --main-color-1:#ff1b85;
     --main-color-2:#fefdfe;
     --main-color-3:#000;
-    background-color: var(--bg-color);
+    background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), /* capa oscura */
+    url("imgstock/backg.png") no-repeat center center / cover;
     height: 100vh;
 }
 
@@ -29,9 +32,10 @@ div,img,p,span,ul,li{
     display: flex;
     flex-direction: row;
     width: 100%;
-    justify-content: space-between;
+    justify-content: space-evenly;
     align-items: center;
     position: sticky;
+    background-color: color-mix(in srgb, var(--bg-color) 70%, #0005 30%);
 }
 
 .header__navbar-list{
@@ -46,7 +50,7 @@ div,img,p,span,ul,li{
 }
 .header__navbar-list-item a{
     color: var(--main-color-1);
-    padding: 5px;
+    padding: 5px 20px;
     border-radius: 10%;
     text-decoration: none;
 }
@@ -59,7 +63,7 @@ div,img,p,span,ul,li{
 }
 
 .header picture img{
-    width: clamp(20px,30px,40px);
+    width: clamp(1.5rem,2rem,2.5rem);
 }
 
 .header__navbar-list-item::after{
@@ -90,21 +94,21 @@ div,img,p,span,ul,li{
     align-items: center;
     justify-content: space-evenly;
     padding: 25px;
-    gap: 20px;
     height: 60dvh;
 }
 
 .main p{
     color: var(--main-color-2);
-    background-color: color-mix(in srgb, var(--bg-color) 70%, var(--main-color-2) 30%);
+    filter: drop-shadow(0px 0px 5px #fff);
     letter-spacing: 3px;
+    text-align: center;
 }
 
 .main span{
     color: var(--main-color-2);
     letter-spacing: 3px;
     display: inline-block;
-    animation: grow 3s both steps(30);
+    animation: grow 8s both steps(50);
     overflow: hidden;
     white-space: nowrap;
     max-width: fit-content;
@@ -120,6 +124,70 @@ div,img,p,span,ul,li{
     background-color: var(--main-color-2);
     right: 0;
     animation: titilate 1s alternate infinite;
+}
+
+
+/* ---- MAIN QUERIES----*/
+
+
+
+
+/* ---- OPTION SECTION----*/
+
+
+.options__list{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+}
+
+.options__list-item{
+    list-style: none;
+    background-color: #0004;
+    border-radius: 15%;
+    padding: 5px;
+}
+
+.options__list-item a{
+    color: var(--main-color-2);
+    padding: 5px;
+    border-radius: 10%;
+    text-decoration: none;
+}
+
+.options__list-item  :is(:hover,:active){
+    position: block;
+    opacity: 80%;
+    animation: parpa2 3s infinite alternate-reverse backwards;
+}
+
+
+/* ---- OPTION QUERIES----*/
+
+
+
+/* ---- FOOTER SECTION----*/
+
+footer{
+    background-color: color-mix(in srgb, var(--bg-color) 20%, #0005 90%);
+    position: fixed;
+    width: 100%;
+    padding: 20px;
+    bottom: 0;
+    left: 0;
+}
+
+footer ul{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+footer ul li{
+    color: var(--main-color-2);
+    list-style: none;
+    text-decoration: underline;
 }
 
 
@@ -202,6 +270,40 @@ div,img,p,span,ul,li{
     }
     100%{
         background-color: var(--main-color-2);
+        box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
+    }
+}
+@keyframes parpa2{
+    0%{
+        background-color: var(--bg-color);
+        box-shadow: none;
+    }
+    10%{
+        background-color: var(--main-color-3);
+        box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
+    }
+    24%{
+        background-color: var(--bg-color);
+        box-shadow: none;
+    }
+    37%{
+        background-color: var(--main-color-3);
+        box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
+    }
+    58%{
+        background-color: var(--bg-color);
+        box-shadow: none;
+    }
+    69%{
+        background-color: var(--main-color-3);
+        box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
+    }
+    85%{
+        background-color: var(--bg-color);
+        box-shadow: none;
+    }
+    100%{
+        background-color: var(--main-color-3);
         box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
     }
 }
