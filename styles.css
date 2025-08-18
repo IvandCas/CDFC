@@ -12,6 +12,114 @@ body{
     --main-color-1:#ff1b85;
     --main-color-2:#fefdfe;
     --main-color-3:#000;
+    background-color: var(--bg-color);
+    height: 100vh;
+}
+
+div,img,p,span,ul,li{
+    margin: 0;
+    padding: 0;
+}
+
+
+/*----HEADER STARTS-----*/
+
+
+.header{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+}
+
+.header__navbar-list{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: auto;
+}
+
+.header__navbar-list-item{
+    list-style: none;
+}
+.header__navbar-list-item a{
+    color: var(--main-color-1);
+    padding: 5px;
+    border-radius: 10%;
+    text-decoration: none;
+}
+
+.header__navbar-list-item  :is(:hover,:active){
+    background-color: var(--main-color-2);
+    position: block;
+    opacity: 70%;
+    animation: parpa 3s infinite alternate-reverse backwards;
+}
+
+.header picture img{
+    width: clamp(20px,30px,40px);
+}
+
+.header__navbar-list-item::after{
+    content: '';
+    background-color: var(--main-color-1);
+    width: 35%;
+    height: 15%;
+    display: block;
+    margin: auto;
+    opacity: 0;
+}
+
+.header__navbar-list-item:hover::after{
+    opacity: 1;
+    animation: parpa-linea 3s infinite alternate-reverse backwards;
+}
+
+
+/*----HEADER QUERIES*/
+
+
+
+/* ---- MAIN SECTION----*/
+
+.main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 25px;
+    gap: 20px;
+    height: 60dvh;
+}
+
+.main p{
+    color: var(--main-color-2);
+    background-color: color-mix(in srgb, var(--bg-color) 70%, var(--main-color-2) 30%);
+    letter-spacing: 3px;
+}
+
+.main span{
+    color: var(--main-color-2);
+    letter-spacing: 3px;
+    display: inline-block;
+    animation: grow 3s both steps(30);
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: fit-content;
+    position: relative;
+    filter: drop-shadow(0px 0px 5px #fff);
+}
+
+.main span::before{
+    content: '';
+    width: 1px;
+    height: 100%;
+    position: absolute;
+    background-color: var(--main-color-2);
+    right: 0;
+    animation: titilate 1s alternate infinite;
 }
 
 
@@ -22,4 +130,96 @@ body{
     src: url("fonts/WarriotTech-rvdRp.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
+}
+
+
+/* ----ANIMATIONS ----- */
+
+@keyframes parpa-linea{
+    0%{
+        background-color: var(--bg-color);
+        box-shadow: none;
+    }
+    10%{
+        background-color: var(--main-color-1);
+        box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
+    }
+    24%{
+        background-color: var(--bg-color);
+        box-shadow: none;
+    }
+    37%{
+        background-color: var(--main-color-1);
+        box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
+    }
+    58%{
+        background-color: var(--bg-color);
+        box-shadow: none;
+    }
+    69%{
+        background-color: var(--main-color-1);
+        box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
+    }
+    85%{
+        background-color: var(--bg-color);
+        box-shadow: none;
+    }
+    100%{
+        background-color: var(--main-color-1);
+        box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
+    }
+}
+
+
+@keyframes parpa{
+    0%{
+        background-color: var(--bg-color);
+        box-shadow: none;
+    }
+    10%{
+        background-color: var(--main-color-2);
+        box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
+    }
+    24%{
+        background-color: var(--bg-color);
+        box-shadow: none;
+    }
+    37%{
+        background-color: var(--main-color-2);
+        box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
+    }
+    58%{
+        background-color: var(--bg-color);
+        box-shadow: none;
+    }
+    69%{
+        background-color: var(--main-color-2);
+        box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
+    }
+    85%{
+        background-color: var(--bg-color);
+        box-shadow: none;
+    }
+    100%{
+        background-color: var(--main-color-2);
+        box-shadow: 0px 0px 6px #48e4,0px 0px 16px #48e5;
+    }
+}
+
+@keyframes grow{
+    0%{
+        width: 0%;
+    }
+    100%{
+        width: 100%;
+    }
+}
+
+@keyframes titilate{
+    0%{
+        opacity: 0%;
+    }
+    100%{
+        opacity: 100%;
+    }
 }
